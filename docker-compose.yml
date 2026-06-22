@@ -1,0 +1,45 @@
+version: "3.8"
+
+services:
+  backend:
+    build: .
+    container_name: ecom-agent-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+      - DEEPSEEK_BASE_URL=${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+      - LLM_MODEL=${LLM_MODEL:-deepseek-chat}
+    volumes:
+      - ./backend/data:/app/backend/data
+      - ./backend/mcp_servers:/app/backend/mcp_servers
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
+
+  frontend:
+    image: node:20-alpine
+    container_name: ecom-agent-frontend
+    ports:
+      - "5173:5173"
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    command: sh -c "npm install && npx vite --host 0.0.0.0 --port 5173"
+    depends_on:
+      - backend
+
+  # Optional: PostgreSQL for production use
+  # postgres:
+  #   image: postgres:16-alpine
+  #   container_name: ecom-agent-db
+  #   environment:
+  #     POSTGRES_DB: ecom_agent
+  #     POSTGRES_USER: ecom_user
+  #     POSTGRES_PASSWORD: ecom_pass
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+
+# volumes:
+#   pgdata:

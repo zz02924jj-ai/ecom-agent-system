@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173)",
+      "Bash(netstat -ano)",
+      "Bash(findstr \":5173\")",
+      "Bash(npx vite *)",
+      "Bash(.venv/Scripts/python *)",
+      "Bash(curl -s -X POST http://localhost:8000/api/v1/query -H \"Content-Type: application/json\" -d \"{\\\\\"query\\\\\": \\\\\"查看2024年6月份的退货分析\\\\\"}\")",
+      "Bash(PYTHONIOENCODING=utf-8 .venv/Scripts/python -c ' *)",
+      "Bash(powershell *)"
+    ]
+  }
+}
